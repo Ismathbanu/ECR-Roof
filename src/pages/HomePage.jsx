@@ -151,6 +151,10 @@ const HomePage = () => {
   }, []);
 
   useEffect(() => {
+    setCurrentIndex((prev) => Math.min(prev, featuredProjects.length - visibleCards));
+  }, [visibleCards]);
+
+  useEffect(() => {
     if (!autoplay) return;
     const timer = setInterval(() => {
       setCurrentIndex((prev) => {

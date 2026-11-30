@@ -4,6 +4,7 @@
 
 .industries-section {
   padding: var(--section-padding);
+  overflow-x: clip;
 }
 
 .industry-card {
@@ -215,5 +216,25 @@
 @media (max-width: 767.98px) {
   .industry-card-image {
     height: 180px;
+  }
+  .industries-cta {
+    padding: 60px 0;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .industry-card-body {
+    padding: 32px 20px 24px;
+  }
+  .industries-cta h2 {
+    font-size: 1.6rem;
+  }
+  .industries-cta .cta-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+  .industries-cta .cta-btn {
+    width: 100%;
+    justify-content: center;
   }
 }

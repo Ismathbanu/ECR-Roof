@@ -108,26 +108,6 @@
   color: var(--accent) !important;
 }
 
-.nav-cta-btn {
-  padding: 10px 24px !important;
-  background: linear-gradient(135deg, var(--accent), var(--accent-light));
-  color: var(--white) !important;
-  border-radius: var(--radius-md);
-  font-weight: 600 !important;
-  box-shadow: 0 4px 15px rgba(232, 115, 12, 0.3);
-  transition: all var(--transition-base) !important;
-  margin-left: 10px;
-}
-
-.nav-cta-btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(232, 115, 12, 0.45);
-}
-
-.nav-cta-btn::after {
-  display: none !important;
-}
-
 /* Hamburger custom */
 .navbar-toggler {
   border: none !important;
@@ -173,6 +153,8 @@
     padding: 20px;
     margin-top: 12px;
     border: 1px solid rgba(255, 255, 255, 0.1);
+    max-height: calc(100vh - 80px);
+    overflow-y: auto;
   }
 
   .navbar-ecr .nav-link {
@@ -180,10 +162,29 @@
     border-bottom: 1px solid rgba(255, 255, 255, 0.06);
   }
 
-  .nav-cta-btn {
-    margin-left: 0;
-    margin-top: 10px;
-    text-align: center;
-    display: block;
+  .navbar-ecr .nav-item:last-child .nav-link {
+    border-bottom: none;
+  }
+
+  .navbar-ecr .nav-link::after {
+    display: none;
+  }
+}
+
+@media (max-width: 479.98px) {
+  .navbar-brand-ecr {
+    gap: 10px;
+  }
+  .brand-logo {
+    width: 38px;
+    height: 38px;
+    font-size: 0.95rem;
+  }
+  .brand-name {
+    font-size: 1.1rem;
+  }
+  .brand-tagline {
+    font-size: 0.6rem;
+    letter-spacing: 1.5px;
   }
 }

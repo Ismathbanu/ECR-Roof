@@ -1,6 +1,5 @@
 import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { FaPhoneAlt } from 'react-icons/fa';
 import './Navbar.css';
 
 const Navbar = () => {
@@ -69,11 +68,6 @@ const Navbar = () => {
                 </Link>
               </li>
             ))}
-            <li className="nav-item">
-              <Link className="nav-link nav-cta-btn" to="/contact">
-                <FaPhoneAlt size={14} /> Get a Quote
-              </Link>
-            </li>
           </ul>
         </div>
       </div>

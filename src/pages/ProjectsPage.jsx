@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import {
-  FaArrowRight, FaRulerCombined, FaCalendarAlt, FaWrench,
+  FaRulerCombined, FaCalendarAlt, FaWrench,
   FaTh, FaIndustry, FaBuilding, FaWarehouse, FaCogs,
   FaMapMarkerAlt, FaShoppingBag
 } from 'react-icons/fa';
@@ -187,9 +187,6 @@ const ProjectsPage = () => {
                 <div className="project-card-body">
                   <div className="project-card-top">
                     <h3 className="project-card-title">{project.title}</h3>
-                    <a className="project-card-arrow" href="#">
-                      <FaArrowRight />
-                    </a>
                   </div>
                   <div className="project-card-location">
                     <FaMapMarkerAlt className="location-icon" />

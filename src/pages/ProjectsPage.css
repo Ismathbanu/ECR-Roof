@@ -5,6 +5,7 @@
 .projects-section {
   padding: var(--section-padding);
   background: var(--white);
+  overflow-x: clip;
 }
 
 /* ---- Filter Tab Bar ---- */
@@ -148,28 +149,6 @@
   flex: 1;
 }
 
-/* Arrow button */
-.project-card-arrow {
-  width: 36px;
-  height: 36px;
-  min-width: 36px;
-  border-radius: var(--radius-sm);
-  background: var(--accent);
-  color: var(--white);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 0.85rem;
-  text-decoration: none;
-  transition: background var(--transition-fast), transform var(--transition-fast);
-  flex-shrink: 0;
-}
-
-.project-card:hover .project-card-arrow {
-  background: var(--accent-light);
-  transform: translateX(3px);
-}
-
 /* Location */
 .project-card-location {
   display: flex;
@@ -254,13 +233,29 @@
   }
 }
 
+@media (max-width: 991.98px) {
+  .project-card-body {
+    padding: 18px;
+  }
+
+  .meta-chip {
+    padding-right: 8px;
+  }
+
+  .meta-chip:not(:first-child) {
+    padding-left: 8px;
+  }
+}
+
 @media (max-width: 767.98px) {
   .projects-grid {
     grid-template-columns: 1fr;
   }
 
   .project-filter-bar {
-    gap: 6px;
+    gap: 8px;
+    margin-bottom: 32px;
+    justify-content: center;
   }
 
   .filter-tab {
@@ -269,17 +264,47 @@
   }
 
   .project-card-image {
-    height: 190px;
+    height: 200px;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .project-card-meta {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    padding-top: 14px;
+  }
+
+  .meta-chip,
+  .meta-chip:not(:first-child) {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .meta-chip:not(:last-child)::after {
+    display: none;
+  }
+
+  .meta-chip:last-child {
+    grid-column: 1 / -1;
+    padding-top: 10px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
   }
 }
 
 @media (max-width: 480px) {
   .project-filter-bar {
-    flex-direction: column;
-    align-items: stretch;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
   }
 
   .filter-tab {
     justify-content: center;
+    white-space: normal;
+    text-align: center;
+    padding: 10px 8px;
+    font-size: 0.78rem;
   }
 }
