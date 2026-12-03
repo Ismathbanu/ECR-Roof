@@ -30,6 +30,7 @@
 }
 
 .footer-brand .brand-logo-footer {
+  object-fit: contain;
   width: 50px;
   height: 50px;
   background: linear-gradient(135deg, var(--accent), var(--accent-light));

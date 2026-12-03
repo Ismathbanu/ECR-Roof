@@ -32,9 +32,9 @@ const Navbar = () => {
     <nav className={`navbar navbar-expand-lg navbar-ecr ${scrolled ? 'scrolled' : 'transparent'}`}>
       <div className="container">
         <Link className="navbar-brand navbar-brand-ecr" to="/">
-          <div className="brand-logo">ECR</div>
+          <img className="brand-logo" src="/profile/ecr-logo.png" alt="" />
           <div className="brand-text">
-            <span className="brand-name">ECR Roofing</span>
+            <span className="brand-name">Ever Cool Roofing</span>
             <span className="brand-tagline">Solutions</span>
           </div>
         </Link>

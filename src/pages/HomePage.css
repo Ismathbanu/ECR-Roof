@@ -1199,3 +1199,10 @@
   .stat-label { font-size: 0.72rem; letter-spacing: 0.5px; }
   .wce-number { font-size: 3rem; }
 }
+
+.hero-heading-audience {
+  display: block;
+  margin-top: .4em;
+  font-size: .54em;
+  line-height: 1.25;
+}

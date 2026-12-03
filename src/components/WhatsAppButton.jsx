@@ -4,7 +4,7 @@ import './WhatsAppButton.css';
 const WhatsAppButton = () => {
   const phoneNumber = '918680802244';
   const message = encodeURIComponent(
-    'Hello ECR Roofing Solutions, I would like to enquire about your roofing services.'
+    'Hello Ever Cool Roofing, I would like to enquire about your roofing services.'
   );
 
   return (

@@ -1,99 +1,45 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import {
-  FaCheck, FaArrowRight, FaIndustry, FaBuilding, FaCogs, FaLayerGroup,
+  FaCheck, FaArrowRight, FaIndustry, FaBuilding, FaCogs,
   FaTools, FaProjectDiagram, FaUsers, FaCalendarCheck, FaRulerCombined,
-  FaShieldAlt, FaClock, FaHandshake, FaMapMarkerAlt, FaStar, FaQuoteLeft,
+  FaClock, FaMapMarkerAlt,
   FaHardHat, FaDraftingCompass, FaWarehouse, FaTractor, FaRoad,
   FaGraduationCap, FaClipboardCheck, FaTruck, FaCheckCircle, FaPhoneAlt,
-  FaCertificate, FaBoxes, FaLongArrowAltRight, FaChevronLeft, FaChevronRight
+  FaCertificate, FaBoxes, FaChevronLeft, FaChevronRight
 } from 'react-icons/fa';
 import { MdEngineering } from 'react-icons/md';
 import SectionTitle from '../components/SectionTitle';
+import LogoCarousel from '../components/LogoCarousel';
 import StatCounter from '../components/StatCounter';
 import heroIndustrialImg from '../assets/images/hero_industrial_building_1780936715270.png';
 import heroImg from '../assets/images/hero_background_1780933985255.png';
 import aboutImg from '../assets/images/about_section_1780933997678.png';
-import projectFactory from '../assets/images/project_factory_roofing.png';
-import projectWarehouse from '../assets/images/project_warehouse_peb.png';
-import projectAgri from '../assets/images/project_agriculture_shed.png';
-import projectIndustrial from '../assets/images/project_industrial_1780934920908.png';
 import industrialImg from '../assets/images/service_industrial_roofing_1780934030238.png';
 import pebImg from '../assets/images/service_peb_1780934045407.png';
 import fabricationImg from '../assets/images/service_fabrication_1780934057825.png';
 import sheetsImg from '../assets/images/service_roofing_sheets_1780934076469.png';
 import maintenanceImg from '../assets/images/service_maintenance_1780934089962.png';
+import { profileProjects } from '../profileProjects';
 import './HomePage.css';
+
+const featuredProjects = [...profileProjects, ...profileProjects];
+
+const clients = [
+  { name: 'Renault Car Service', image: 'renault' },
+  { name: 'TVS Showrooms', image: 'tvs' },
+  { name: 'Honda Showroom', image: 'honda' },
+  { name: 'Annamalai Educational Trust', image: 'annamalai' },
+  { name: 'M/s Saradharam Builders', image: 'saradharam' },
+  { name: 'AVT Leathers', image: 'avt' },
+  { name: 'TNWC Warehouse', image: 'tnwc' },
+  { name: 'NRN Promoters & Hotels', image: 'nrn' },
+  { name: 'Sacred Heart Convent School', image: 'sacred-heart' },
+];
 
 const HomePage = () => {
 
-  const featuredProjects = [
-    {
-      image: projectAgri,
-      title: 'Food Processing Unit',
-      location: 'Hosur, Tamil Nadu',
-      area: '60,000 Sq.Ft.',
-      date: '2025',
-      tag: 'Agriculture',
-    },
-    {
-      image: projectWarehouse,
-      title: 'Logistics Warehouse',
-      location: 'Sriperumbudur, Tamil Nadu',
-      area: '1,20,000 Sq.Ft.',
-      date: '2024',
-      tag: 'Warehousing',
-    },
-    {
-      image: projectFactory,
-      title: 'Automotive Manufacturing Unit',
-      location: 'Oragadam, Chennai',
-      area: '85,000 Sq.Ft.',
-      date: '2024',
-      tag: 'Manufacturing',
-    },
-    {
-      image: projectIndustrial,
-      title: 'Steel Structure Fabrication',
-      location: 'Coimbatore, Tamil Nadu',
-      area: '45,000 Sq.Ft.',
-      date: '2024',
-      tag: 'Industrial',
-    },
-    // Duplicate set to enable infinite scroll across all screen sizes
-    {
-      image: projectAgri,
-      title: 'Food Processing Unit',
-      location: 'Hosur, Tamil Nadu',
-      area: '60,000 Sq.Ft.',
-      date: '2025',
-      tag: 'Agriculture',
-    },
-    {
-      image: projectWarehouse,
-      title: 'Logistics Warehouse',
-      location: 'Sriperumbudur, Tamil Nadu',
-      area: '1,20,000 Sq.Ft.',
-      date: '2024',
-      tag: 'Warehousing',
-    },
-    {
-      image: projectFactory,
-      title: 'Automotive Manufacturing Unit',
-      location: 'Oragadam, Chennai',
-      area: '85,000 Sq.Ft.',
-      date: '2024',
-      tag: 'Manufacturing',
-    },
-    {
-      image: projectIndustrial,
-      title: 'Steel Structure Fabrication',
-      location: 'Coimbatore, Tamil Nadu',
-      area: '45,000 Sq.Ft.',
-      date: '2024',
-      tag: 'Industrial',
-    },
-  ];
+
 
   const servicesList = [
     {
@@ -104,7 +50,7 @@ const HomePage = () => {
     },
     {
       num: '02',
-      title: 'PEB Structures',
+      title: 'Pre-Engineered Buildings (PEB)',
       desc: 'Complete Pre-Engineered Building solutions offering rapid construction, durability, and layout flexibility.',
       image: pebImg,
     },
@@ -117,19 +63,25 @@ const HomePage = () => {
     {
       num: '04',
       title: 'Roofing Sheet Installation',
-      desc: 'Professional installation of premium JSW and TATA BlueScope sheets with thermal and waterproofing specs.',
+      desc: 'Professional installation of roofing sheets with a focus on alignment, weather protection and site safety.',
       image: sheetsImg,
     },
     {
       num: '05',
-      title: 'Roof Maintenance & Repairs',
+      title: 'Roof Maintenance & Renovation',
       desc: 'Preventive inspection, leak detection, and structural maintenance to extend the lifespan of your roof.',
       image: maintenanceImg,
+    },
+    {
+      num: '06',
+      title: 'Turnkey Project Execution',
+      desc: 'From site assessment and engineering through fabrication, delivery, installation and handover.',
+      image: heroIndustrialImg,
     },
   ];
 
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [visibleCards, setVisibleCards] = useState(4);
+  const [visibleCards, setVisibleCards] = useState(profileProjects.length);
   const [autoplay, setAutoplay] = useState(true);
 
   useEffect(() => {
@@ -141,7 +93,7 @@ const HomePage = () => {
       } else if (window.innerWidth < 1200) {
         setVisibleCards(3);
       } else {
-        setVisibleCards(4);
+        setVisibleCards(profileProjects.length);
       }
     };
     
@@ -193,7 +145,7 @@ const HomePage = () => {
     { icon: <FaWarehouse />, title: 'Warehousing', desc: 'Logistics hubs, cold storage & distribution centres' },
     { icon: <FaBuilding />, title: 'Commercial', desc: 'Office complexes, retail parks & showrooms' },
     { icon: <FaTractor />, title: 'Agriculture', desc: 'Crop storage, agri-processing & farm sheds' },
-    { icon: <FaRoad />, title: 'Infrastructure', desc: 'Toll plazas, bus depots & civic structures' },
+    { icon: <FaRoad />, title: 'Logistics & Transport', desc: 'Transport terminals, cargo handling & fleet facilities' },
     { icon: <FaGraduationCap />, title: 'Education', desc: 'Schools, colleges & institutional campuses' },
   ];
 
@@ -231,42 +183,12 @@ const HomePage = () => {
   ];
 
   const processSteps = [
-    { step: '01', icon: <FaClipboardCheck />, title: 'Site Inspection', desc: 'Thorough site visit — dimensions, soil, load requirements.' },
+    { step: '01', icon: <FaClipboardCheck />, title: 'Consultation & Site Assessment', desc: 'Review requirements and assess site feasibility.' },
     { step: '02', icon: <FaDraftingCompass />, title: 'Design & Planning', desc: 'Structural drawings, load calculations & project timeline.' },
     { step: '03', icon: <FaCogs />, title: 'Fabrication', desc: 'In-house CNC cutting, quality testing & material prep.' },
-    { step: '04', icon: <FaTools />, title: 'Installation', desc: 'Safety-compliant installation with daily progress updates.' },
+    { step: '04', icon: <FaTools />, title: 'Delivery & Installation', desc: 'Coordinate safe transport and on-site installation.' },
     { step: '05', icon: <FaCheckCircle />, title: 'Quality Check', desc: 'Multi-point inspection — waterproofing, alignment & integrity.' },
-    { step: '06', icon: <FaTruck />, title: 'Handover', desc: 'As-built drawings, warranty cards & maintenance guide.' },
-  ];
-
-  const testimonials = [
-    {
-      name: 'Mr. Rajesh Murugan',
-      designation: 'Plant Manager',
-      company: 'Sree Krishna Auto Parts, Coimbatore',
-      text: 'ECR completed our 85,000 sq.ft factory roofing in just 45 days — ahead of schedule. The structural quality is excellent and we\'ve had zero leakage issues through two monsoon seasons.',
-      rating: 5,
-      initials: 'RM',
-      highlight: '85,000 Sq.Ft in 45 Days',
-    },
-    {
-      name: 'Mr. Selvakumar Annamalai',
-      designation: 'GM – Operations',
-      company: 'Sri Venkateswara Logistics, Chennai',
-      text: 'We needed a 1.2 lakh sq.ft warehouse with tight deadlines. ECR managed the entire PEB construction seamlessly. Their in-house fabrication cut lead times significantly.',
-      rating: 5,
-      initials: 'SA',
-      highlight: '1.2 Lakh Sq.Ft Warehouse',
-    },
-    {
-      name: 'Mr. Suresh Balakrishnan',
-      designation: 'Director',
-      company: 'Tiruppur Knitwork Exports',
-      text: 'Solid workmanship and transparent communication. ECR gave us detailed drawings before starting and honored every milestone date. Zero maintenance issues in two years.',
-      rating: 5,
-      initials: 'SB',
-      highlight: '2 Years Zero Maintenance',
-    },
+    { step: '06', icon: <FaTruck />, title: 'Commissioning & Handover', desc: 'Complete final inspection, documentation and project handover.' },
   ];
 
   return (
@@ -282,8 +204,8 @@ const HomePage = () => {
                   <div className="hero-subtitle-text">Engineered for Excellence</div>
                 </div>
                 <h1>
-                  Complete Structural<br />
-                  <span className="hero-h1-accent">Roofing Solutions</span>
+                  Complete Structural <span className="hero-h1-accent">Roofing Solutions</span>
+                  <span className="hero-heading-audience">for Industrial &amp; Commercial Projects</span>
                 </h1>
                 <p className="hero-tagline">
                   Engineered for Strength. Built for Durability.
@@ -295,11 +217,11 @@ const HomePage = () => {
                 <div className="hero-chips">
                   <span className="hero-chip"><FaCheck /> Quality Assured</span>
                   <span className="hero-chip"><FaCheck /> On-Time Delivery</span>
-                  <span className="hero-chip"><FaCheck /> 10+ Years Experience</span>
+                  <span className="hero-chip"><FaCheck /> Established January 2010</span>
                 </div>
                 <div className="hero-buttons">
                   <Link to="/contact" className="btn-accent">
-                    Start Your Project <FaArrowRight />
+                    Request a Quote <FaArrowRight />
                   </Link>
                   <Link to="/projects" className="btn-outline-light-custom">
                     View Projects <FaArrowRight />
@@ -338,13 +260,13 @@ const HomePage = () => {
             </div>
             <div className="trust-divider"></div>
             <div className="trust-item" data-aos="zoom-in" data-aos-delay="160">
-              <span className="trust-num">5L<span className="trust-plus">+</span></span>
-              <span className="trust-label">Sq.Ft Installed</span>
+              <span className="trust-num">2M<span className="trust-plus">+</span></span>
+              <span className="trust-label">Sq. Ft. Built</span>
             </div>
             <div className="trust-divider"></div>
             <div className="trust-item" data-aos="zoom-in" data-aos-delay="240">
               <span className="trust-num">50<span className="trust-plus">+</span></span>
-              <span className="trust-label">Industrial Clients</span>
+              <span className="trust-label">Skilled Professionals</span>
             </div>
             <div className="trust-divider"></div>
             <div className="trust-item" data-aos="zoom-in" data-aos-delay="320">
@@ -361,7 +283,7 @@ const HomePage = () => {
           <div className="row align-items-center g-5">
             <div className="col-lg-6" data-aos="fade-right">
               <div className="welcome-image-wrapper">
-                <img src={aboutImg} alt="ECR Roofing Solutions" />
+                <img src={aboutImg} alt="Ever Cool Roofing" />
                 <div className="welcome-experience-badge">
                   <div className="years">10+</div>
                   <div className="exp-text">Years Experience</div>
@@ -371,18 +293,23 @@ const HomePage = () => {
             <div className="col-lg-6" data-aos="fade-left">
               <div className="welcome-text">
                 <span className="subtitle" style={{ color: 'var(--accent)', fontFamily: 'var(--font-heading)', fontWeight: 600, fontSize: '0.875rem', textTransform: 'uppercase', letterSpacing: '3px' }}>
-                  Welcome to ECR
+                  Company Overview
                 </span>
-                <h2>Welcome to ECR Roofing Solutions</h2>
+                <h2>Building Stronger Structures with Engineering Excellence</h2>
                 <div className="accent-line"></div>
                 <p>
-                  With extensive experience in structural roofing and steel construction,
-                  ECR Roofing Solutions has established itself as a reliable partner for
-                  industrial and commercial projects across Tamil Nadu.
+                  ECR Solutions provides structural roofing, pre-engineered buildings (PEB),
+                  steel fabrication, and industrial roofing systems for industrial, commercial,
+                  and infrastructure projects.
                 </p>
                 <p>
-                  From concept and design to fabrication and installation, our team delivers
-                  roofing systems that combine durability, efficiency, and cost-effectiveness.
+                  We manage projects from concept and structural design through fabrication,
+                  installation, and completion, with a focus on safety, durability, and
+                  long-term performance.
+                </p>
+                <p>
+                  Our work spans factories, warehouses, manufacturing units, commercial
+                  buildings, logistics centres, and large-scale infrastructure developments.
                 </p>
                 <Link to="/about" className="btn-accent" style={{ marginTop: '12px' }}>
                   Learn More About Us <FaArrowRight />
@@ -433,7 +360,7 @@ const HomePage = () => {
           <SectionTitle
             subtitle="Our Work"
             title="Featured Projects"
-            description="Real projects. Real results. Structural excellence delivered across Tamil Nadu."
+            description="Explore selected roofing and steel construction projects."
           />
           <div 
             className="fpc-carousel-container" 
@@ -484,7 +411,7 @@ const HomePage = () => {
                           </div>
                           <div className="fpc-meta-item">
                             <span className="fpc-meta-icon"><FaCalendarCheck /></span>
-                            <span className="fpc-meta-text">{project.date}</span>
+                            <span className="fpc-meta-text">{project.highlight}</span>
                           </div>
                         </div>
                       </div>
@@ -607,49 +534,28 @@ const HomePage = () => {
               <StatCounter end={100} suffix="+" label="Projects Completed" icon={<FaProjectDiagram />} />
             </div>
             <div className="col-6 col-md-3">
-              <StatCounter end={50} suffix="+" label="Industrial Clients" icon={<FaUsers />} />
+              <StatCounter end={50} suffix="+" label="Skilled Professionals" icon={<FaUsers />} />
             </div>
             <div className="col-6 col-md-3">
               <StatCounter end={10} suffix="+" label="Years Experience" icon={<FaCalendarCheck />} />
             </div>
             <div className="col-6 col-md-3">
-              <StatCounter end={500000} suffix="+" label="Sq. Ft. Installed" icon={<FaRulerCombined />} />
+              <StatCounter end={2} suffix="M+" label="Sq. Ft. Built" icon={<FaRulerCombined />} />
             </div>
           </div>
         </div>
       </section>
 
-      {/* ===== CLIENT TESTIMONIALS ===== */}
+      {/* ===== SELECTED CLIENTS ===== */}
       <section className="test-section">
         <div className="container">
           <SectionTitle
-            subtitle="Client Voices"
-            title="Trusted by Industrial Leaders"
-            description="Industrial clients trust other industrial clients. Hear what project leaders say about working with ECR."
+            subtitle="Our Clients"
+            title="Selected Clients"
+            description="Selected clients across industrial and commercial projects."
           />
-          <div className="test-grid">
-            {testimonials.map((t, i) => (
-              <div className="test-card" key={i} data-aos="fade-up" data-aos-delay={i * 120}>
-                <div className="test-highlight-chip">{t.highlight}</div>
-                <FaQuoteLeft className="test-quote" />
-                <p className="test-text">{t.text}</p>
-                <div className="test-stars">
-                  {[...Array(t.rating)].map((_, si) => (
-                    <FaStar key={si} />
-                  ))}
-                </div>
-                <div className="test-author">
-                  <div className="test-avatar">{t.initials}</div>
-                  <div>
-                    <div className="test-name">{t.name}</div>
-                    <div className="test-role">{t.designation}</div>
-                    <div className="test-company">{t.company}</div>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
         </div>
+        <LogoCarousel logos={clients} label="Client logos" />
       </section>
 
       {/* ===== CTA ===== */}
@@ -663,7 +569,7 @@ const HomePage = () => {
             <Link to="/contact" className="btn-cta-white">
               Get a Free Consultation <FaArrowRight />
             </Link>
-            <a href="tel:+919876543210" className="btn-cta-outline">
+            <a href="tel:+918680802244" className="btn-cta-outline">
               <FaPhoneAlt /> Call Us Now
             </a>
           </div>

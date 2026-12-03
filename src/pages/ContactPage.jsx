@@ -1,53 +1,24 @@
-import { useState } from 'react';
+import { useEffect, useRef } from 'react';
 import {
-  FaPhoneAlt, FaEnvelope, FaMapMarkerAlt, FaUser, FaBuilding,
-  FaPaperPlane, FaCheckCircle, FaArrowRight
+  FaPhoneAlt, FaEnvelope, FaMapMarkerAlt, FaUser,
+  FaPaperPlane
 } from 'react-icons/fa';
 import HeroBanner from '../components/HeroBanner';
 import heroImg from '../assets/images/hero_background_1780933985255.png';
 import './ContactPage.css';
 
 const ContactPage = () => {
-  const [formData, setFormData] = useState({
-    name: '',
-    company: '',
-    phone: '',
-    email: '',
-    requirement: '',
-    message: '',
-  });
-  const [errors, setErrors] = useState({});
-  const [submitted, setSubmitted] = useState(false);
+  const formContainer = useRef(null);
 
-  const validate = () => {
-    const newErrors = {};
-    if (!formData.name.trim()) newErrors.name = 'Name is required';
-    if (!formData.phone.trim()) newErrors.phone = 'Phone number is required';
-    else if (!/^[+]?\d{10,15}$/.test(formData.phone.replace(/\s/g, '')))
-      newErrors.phone = 'Enter a valid phone number';
-    if (formData.email && !/\S+@\S+\.\S+/.test(formData.email))
-      newErrors.email = 'Enter a valid email address';
-    if (!formData.message.trim()) newErrors.message = 'Message is required';
-    return newErrors;
-  };
+  useEffect(() => {
+    const script = document.getElementById('simply-form-script');
+    const container = formContainer.current;
+    const initialize = () => window.SimplyForm?.init(container);
 
-  const handleChange = (e) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
-    if (errors[e.target.name]) {
-      setErrors({ ...errors, [e.target.name]: '' });
-    }
-  };
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    const validationErrors = validate();
-    if (Object.keys(validationErrors).length > 0) {
-      setErrors(validationErrors);
-      return;
-    }
-    // Simulate form submission
-    setSubmitted(true);
-  };
+    script?.addEventListener('load', initialize);
+    initialize();
+    return () => script?.removeEventListener('load', initialize);
+  }, []);
 
   return (
     <>
@@ -93,7 +64,7 @@ const ContactPage = () => {
                       <div className="contact-detail-label">Phone Numbers</div>
                       <div className="contact-detail-value">
                         <a href="tel:+918680802244">+91 86808 02244</a><br />
-                        <a href="tel:+919489228526">+91 94892 28526</a>
+                        <a href="tel:+919489228521">+91 94892 28521</a>
                       </div>
                     </div>
                   </div>
@@ -123,136 +94,129 @@ const ContactPage = () => {
 
             {/* Contact Form */}
             <div className="col-lg-7" data-aos="fade-left">
-              <div className="contact-form-wrapper">
-                {submitted ? (
-                  <div className="form-success">
-                    <div className="form-success-icon">
-                      <FaCheckCircle />
-                    </div>
-                    <h4>Thank You!</h4>
-                    <p>Your enquiry has been submitted successfully. Our team will get back to you shortly.</p>
-                    <button
-                      className="btn-accent"
-                      style={{ margin: '20px auto 0' }}
-                      onClick={() => {
-                        setSubmitted(false);
-                        setFormData({ name: '', company: '', phone: '', email: '', requirement: '', message: '' });
-                      }}
-                    >
-                      Send Another Enquiry
-                    </button>
-                  </div>
-                ) : (
-                  <>
-                    <h3>Send Us an Enquiry</h3>
-                    <p className="contact-form-subtitle">
-                      Fill out the form below and our team will respond within 24 hours.
-                    </p>
-                    <form onSubmit={handleSubmit}>
-                      <div className="row">
-                        <div className="col-md-6">
-                          <div className="form-floating-custom">
-                            <label htmlFor="name">Name *</label>
-                            <input
-                              type="text"
-                              className={`form-control ${errors.name ? 'is-invalid' : ''}`}
-                              id="name"
-                              name="name"
-                              value={formData.name}
-                              onChange={handleChange}
-                              placeholder="Your Full Name"
-                            />
-                            {errors.name && <div className="form-error">{errors.name}</div>}
-                          </div>
-                        </div>
-                        <div className="col-md-6">
-                          <div className="form-floating-custom">
-                            <label htmlFor="company">Company Name</label>
-                            <input
-                              type="text"
-                              className="form-control"
-                              id="company"
-                              name="company"
-                              value={formData.company}
-                              onChange={handleChange}
-                              placeholder="Your Company"
-                            />
-                          </div>
-                        </div>
-                        <div className="col-md-6">
-                          <div className="form-floating-custom">
-                            <label htmlFor="phone">Phone Number *</label>
-                            <input
-                              type="tel"
-                              className={`form-control ${errors.phone ? 'is-invalid' : ''}`}
-                              id="phone"
-                              name="phone"
-                              value={formData.phone}
-                              onChange={handleChange}
-                              placeholder="+91 XXXXX XXXXX"
-                            />
-                            {errors.phone && <div className="form-error">{errors.phone}</div>}
-                          </div>
-                        </div>
-                        <div className="col-md-6">
-                          <div className="form-floating-custom">
-                            <label htmlFor="email">Email Address</label>
-                            <input
-                              type="email"
-                              className={`form-control ${errors.email ? 'is-invalid' : ''}`}
-                              id="email"
-                              name="email"
-                              value={formData.email}
-                              onChange={handleChange}
-                              placeholder="your@email.com"
-                            />
-                            {errors.email && <div className="form-error">{errors.email}</div>}
-                          </div>
-                        </div>
-                        <div className="col-12">
-                          <div className="form-floating-custom">
-                            <label htmlFor="requirement">Project Requirement</label>
-                            <select
-                              className="form-select"
-                              id="requirement"
-                              name="requirement"
-                              value={formData.requirement}
-                              onChange={handleChange}
-                            >
-                              <option value="">Select a service</option>
-                              <option value="Industrial Roofing">Industrial Roofing</option>
-                              <option value="PEB Structures">PEB Structures</option>
-                              <option value="Steel Fabrication">Steel Fabrication</option>
-                              <option value="Roofing Sheet Installation">Roofing Sheet Installation</option>
-                              <option value="Maintenance & Repairs">Maintenance & Repairs</option>
-                              <option value="Other">Other</option>
-                            </select>
-                          </div>
-                        </div>
-                        <div className="col-12">
-                          <div className="form-floating-custom">
-                            <label htmlFor="message">Message *</label>
-                            <textarea
-                              className={`form-control ${errors.message ? 'is-invalid' : ''}`}
-                              id="message"
-                              name="message"
-                              value={formData.message}
-                              onChange={handleChange}
-                              placeholder="Tell us about your project..."
-                              rows="4"
-                            ></textarea>
-                            {errors.message && <div className="form-error">{errors.message}</div>}
-                          </div>
-                        </div>
-                        <div className="col-12">
-                          <button type="submit" className="btn-submit">
-                            <FaPaperPlane /> Submit Enquiry
-                          </button>
-                        </div>
+              <div className="contact-form-wrapper" ref={formContainer}>
+                <h3>Send Us an Enquiry</h3>
+                <p className="contact-form-subtitle">
+                  Tell us about your project and our team will be in touch.
+                </p>
+                <form
+                  data-simply-form="sf_ab5styp5xwmc559g"
+                  data-success="Thanks! We'll be in touch soon."
+                  action="https://simply-email.majesticuser.workers.dev/f/sf_ab5styp5xwmc559g"
+                  method="post"
+                >
+                  <div className="row">
+                    <div className="col-md-6">
+                      <div className="form-floating-custom">
+                        <label htmlFor="name">Name *</label>
+                        <input
+                          type="text"
+                          className="form-control"
+                          id="name"
+                          name="name"
+                          required
+
+
+                          placeholder="Your Full Name"
+                        />
+
                       </div>
-                    </form>
-                  </>
-                )}
+                    </div>
+                    <div className="col-md-6">
+                      <div className="form-floating-custom">
+                        <label htmlFor="company">Company Name *</label>
+                        <input
+                          type="text"
+                          className="form-control"
+                          id="company"
+                          name="company"
+                          autoComplete="organization"
+                          pattern={String.raw`.*\S.*`}
+                          required
+
+
+                          placeholder="Your Company"
+                        />
+                      </div>
+                    </div>
+                    <div className="col-md-6">
+                      <div className="form-floating-custom">
+                        <label htmlFor="phone">Phone Number *</label>
+                        <input
+                          type="tel"
+                          className="form-control"
+                          id="phone"
+                          name="phone"
+                          autoComplete="tel"
+                          pattern={String.raw`\+?\s*(?:\d\s*){10,15}`}
+                          title="Enter 10 to 15 digits, with an optional leading +."
+                          required
+
+
+                          placeholder="+91 XXXXX XXXXX"
+                        />
+
+                      </div>
+                    </div>
+                    <div className="col-md-6">
+                      <div className="form-floating-custom">
+                        <label htmlFor="email">Email Address</label>
+                        <input
+                          type="email"
+                          className="form-control"
+                          id="email"
+                          name="email"
+
+
+                          placeholder="your@email.com"
+                        />
+
+                      </div>
+                    </div>
+                    <div className="col-12">
+                      <div className="form-floating-custom">
+                        <label htmlFor="requirement">Project Requirement</label>
+                        <select
+                          className="form-select"
+                          id="requirement"
+                          name="project_requirement"
+
+
+                        >
+                          <option value="">Select a service</option>
+                          <option value="Industrial Roofing">Industrial Roofing</option>
+                          <option value="Pre-Engineered Buildings(PEB)">Pre-Engineered Buildings (PEB)</option>
+                          <option value="Steel Fabrication">Steel Fabrication</option>
+                          <option value="Roofing Sheet Installation">Roofing Sheet Installation</option>
+                          <option value="Maintenance & Renovation">Maintenance & Renovation</option>
+                          <option value="Turnkey Project Execution">Turnkey Project Execution</option>
+                          <option value="Other">Other</option>
+                        </select>
+                      </div>
+                    </div>
+                    <div className="col-12">
+                      <div className="form-floating-custom">
+                        <label htmlFor="message">Message *</label>
+                        <textarea
+                          className="form-control"
+                          id="message"
+                          name="message"
+                          required
+
+
+                          placeholder="Include the project location, approximate area and scope."
+                          rows="4"
+                        ></textarea>
+
+                      </div>
+                    </div>
+                    <div className="col-12">
+                      <button type="submit" className="btn-submit">
+                        <FaPaperPlane /> Send Enquiry
+                      </button>
+                    </div>
+                  </div>
+                </form>
               </div>
             </div>
           </div>
@@ -266,7 +230,7 @@ const ContactPage = () => {
           allowFullScreen=""
           loading="lazy"
           referrerPolicy="no-referrer-when-downgrade"
-          title="ECR Roofing Solutions Location"
+          title="Ever Cool Roofing Location"
         ></iframe>
       </section>
     </>

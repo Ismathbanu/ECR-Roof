@@ -1,0 +1,124 @@
+.logo-carousel-container {
+  overflow: hidden;
+  position: relative;
+  width: 100%;
+  padding: 40px 0;
+  background: var(--off-white);
+  display: flex;
+  align-items: center;
+  margin-top: 20px;
+  border-radius: var(--radius-lg);
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.02);
+}
+
+/* Fading side masks */
+.logo-carousel-container::before,
+.logo-carousel-container::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  width: 150px;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.logo-carousel-container::before {
+  left: 0;
+  background: linear-gradient(to right, var(--off-white) 0%, rgba(248, 250, 252, 0) 100%);
+}
+
+.logo-carousel-container::after {
+  right: 0;
+  background: linear-gradient(to left, var(--off-white) 0%, rgba(248, 250, 252, 0) 100%);
+}
+
+.logo-carousel-track {
+  display: flex;
+  width: max-content;
+  animation: logoScroll 25s linear infinite;
+}
+
+.logo-slide {
+  width: 260px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  padding: 0 15px;
+  transition: all var(--transition-base);
+}
+
+.partner-logo-svg-wrap {
+  width: 100%;
+  height: 90px;
+  background: var(--white);
+  border: 1.5px solid #eaedf1;
+  border-radius: var(--radius-sm);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.015);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 8px;
+  transition: all var(--transition-base);
+}
+
+.partner-logo-svg-wrap img {
+  object-fit: contain;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+}
+
+.logo-slide:hover .partner-logo-svg-wrap {
+  transform: translateY(-4px);
+  border-color: #d0d5dd;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+}
+
+/* Pause animation on hover */
+.logo-carousel-container:hover .logo-carousel-track {
+  animation-play-state: paused;
+}
+
+@keyframes logoScroll {
+  to { transform: translateX(-50%); }
+}
+
+@media (max-width: 767.98px) {
+  .logo-carousel-container::before,
+  .logo-carousel-container::after {
+    width: 60px;
+  }
+  .logo-slide {
+    width: 200px;
+    padding: 0 10px;
+  }
+  .partner-logo-svg-wrap {
+    height: 75px;
+    padding: 4px 8px;
+  }
+}
+.logo-carousel-container:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.logo-carousel-container:focus-within .logo-carousel-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo-carousel-container {
+    overflow-x: auto;
+  }
+  .logo-carousel-container::before,
+  .logo-carousel-container::after,
+  .logo-slide[aria-hidden="true"] {
+    display: none;
+  }
+  .logo-carousel-track {
+    animation: none;
+  }
+}

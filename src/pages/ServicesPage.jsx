@@ -29,7 +29,7 @@ const ServicesPage = () => {
     {
       num: '02',
       tag: 'PEB',
-      title: 'PEB Structures',
+      title: 'Pre-Engineered Buildings (PEB)',
       desc: 'Our Pre-Engineered Building solutions offer rapid construction, reduced costs, and enhanced flexibility for industrial and commercial applications.',
       image: pebImg,
       features: [
@@ -74,7 +74,7 @@ const ServicesPage = () => {
     {
       num: '05',
       tag: 'Maintenance',
-      title: 'Roof Maintenance & Repairs',
+      title: 'Roof Maintenance & Renovation',
       desc: 'Regular maintenance ensures the longevity and safety of your roofing system. Our experienced team provides comprehensive maintenance services.',
       image: maintenanceImg,
       features: [
@@ -83,7 +83,22 @@ const ServicesPage = () => {
         'Sheet replacement',
         'Structural repairs',
         'Preventive maintenance',
-        'Emergency services',
+        'Waterproofing and renovation',
+      ],
+    },
+    {
+      num: '06',
+      tag: 'Turnkey',
+      title: 'Turnkey Project Execution',
+      desc: 'One team manages the project from site assessment and structural design through fabrication, installation, quality checks and handover.',
+      image: heroImg,
+      features: [
+        'Consultation and site assessment',
+        'Structural design and 3D modelling',
+        'Steel fabrication',
+        'Logistics and delivery',
+        'On-site installation and testing',
+        'Commissioning and handover',
       ],
     },
   ];

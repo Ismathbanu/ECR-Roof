@@ -6,13 +6,13 @@ import {
 import HeroBanner from '../components/HeroBanner';
 import SectionTitle from '../components/SectionTitle';
 import heroImg from '../assets/images/hero_background_1780933985255.png';
+import heroIndustrialImg from '../assets/images/hero_industrial_building_1780936715270.png';
 import industrialImg from '../assets/images/service_industrial_roofing_1780934030238.png';
 import warehouseImg from '../assets/images/project_warehouse_1780934934690.png';
 import commercialImg from '../assets/images/project_commercial_1780934946406.png';
 import pebImg from '../assets/images/service_peb_1780934045407.png';
 import fabricationImg from '../assets/images/service_fabrication_1780934057825.png';
 import steelImg from '../assets/images/project_steel_1780934962336.png';
-import heroIndustrialImg from '../assets/images/hero_industrial_building_1780936715270.png';
 import './IndustriesPage.css';
 
 const IndustriesPage = () => {
@@ -20,13 +20,13 @@ const IndustriesPage = () => {
     {
       icon: <FaIndustry />,
       image: industrialImg,
-      title: 'Manufacturing Industries',
+      title: 'Manufacturing Plants',
       desc: 'Reliable roofing systems designed for heavy industrial operations, ensuring protection and operational efficiency for manufacturing plants.',
     },
     {
       icon: <FaWarehouse />,
       image: warehouseImg,
-      title: 'Warehousing & Logistics',
+      title: 'Warehouses & Distribution Centres',
       desc: 'Large-span roofing solutions optimized for storage and logistics facilities with superior load-bearing capacity.',
     },
     {
@@ -38,7 +38,7 @@ const IndustriesPage = () => {
     {
       icon: <FaSeedling />,
       image: pebImg,
-      title: 'Agriculture',
+      title: 'Agricultural Facilities',
       desc: 'Durable structures for agricultural storage, processing facilities, and farm buildings designed to withstand rural environments.',
     },
     {
@@ -50,8 +50,8 @@ const IndustriesPage = () => {
     {
       icon: <FaRoad />,
       image: steelImg,
-      title: 'Infrastructure Projects',
-      desc: 'Structural roofing systems for public and private infrastructure developments with engineering precision.',
+      title: 'Logistics & Transport Hubs',
+      desc: 'Steel buildings and roofing for transport terminals, cargo handling and fleet facilities.',
     },
   ];
 
@@ -78,9 +78,9 @@ const IndustriesPage = () => {
                 <div className="industry-card">
                   <div className="industry-card-image">
                     <img src={industry.image} alt={industry.title} />
-                    <div className="industry-icon-badge">{industry.icon}</div>
                   </div>
                   <div className="industry-card-body">
+                    <div className="industry-icon-badge" aria-hidden="true">{industry.icon}</div>
                     <h4>{industry.title}</h4>
                     <p>{industry.desc}</p>
                   </div>

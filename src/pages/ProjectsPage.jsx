@@ -1,21 +1,14 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
-  FaRulerCombined, FaCalendarAlt, FaWrench,
+  FaRulerCombined, FaCheckCircle, FaWrench,
   FaTh, FaIndustry, FaBuilding, FaWarehouse, FaCogs,
-  FaMapMarkerAlt, FaShoppingBag
+  FaMapMarkerAlt, FaShoppingBag, FaClipboardCheck, FaDraftingCompass,
+  FaTruck, FaTools, FaSearch, FaHandshake
 } from 'react-icons/fa';
 import HeroBanner from '../components/HeroBanner';
 import SectionTitle from '../components/SectionTitle';
 import heroImg from '../assets/images/hero_background_1780933985255.png';
-import industrialImg from '../assets/images/project_industrial_1780934920908.png';
-import warehouseImg from '../assets/images/project_warehouse_1780934934690.png';
-import commercialImg from '../assets/images/project_commercial_1780934946406.png';
-import steelImg from '../assets/images/project_steel_1780934962336.png';
-import serviceIndustrial from '../assets/images/service_industrial_roofing_1780934030238.png';
-import servicePeb from '../assets/images/service_peb_1780934045407.png';
-import serviceFab from '../assets/images/service_fabrication_1780934057825.png';
-import serviceSheets from '../assets/images/service_roofing_sheets_1780934076469.png';
-import serviceMaint from '../assets/images/service_maintenance_1780934089962.png';
+import { profileProjects } from '../profileProjects';
 import './ProjectsPage.css';
 
 const categories = [
@@ -23,118 +16,115 @@ const categories = [
   { id: 'industrial', label: 'Industrial Roofing', icon: <FaIndustry /> },
   { id: 'peb', label: 'PEB Buildings', icon: <FaBuilding /> },
   { id: 'warehouse', label: 'Warehouse', icon: <FaWarehouse /> },
-  { id: 'commercial', label: 'Commercial', icon: <FaShoppingBag /> },
+  { id: 'sports', label: 'Sports & Recreation', icon: <FaShoppingBag /> },
   { id: 'steel', label: 'Steel Fabrication', icon: <FaCogs /> },
 ];
 
-const projects = [
-  {
-    id: 1,
-    category: 'industrial',
-    categoryLabel: 'Industrial Roofing',
-    image: industrialImg,
-    title: 'Automotive Manufacturing Unit',
-    location: 'Oragadam, Chennai, Tamil Nadu',
-    area: '85,000 Sq.ft',
-    year: '2024',
-    scope: 'Roofing Works',
-  },
-  {
-    id: 2,
-    category: 'warehouse',
-    categoryLabel: 'Warehouse',
-    image: warehouseImg,
-    title: 'Logistics Warehouse',
-    location: 'Sriperumbudur, Tamil Nadu',
-    area: '1,20,000 Sq.ft',
-    year: '2024',
-    scope: 'PEB Structure',
-  },
-  {
-    id: 3,
-    category: 'industrial',
-    categoryLabel: 'Industrial Roofing',
-    image: serviceIndustrial,
-    title: 'Food Processing Unit',
-    location: 'Hosur, Tamil Nadu',
-    area: '60,000 Sq.ft',
-    year: '2023',
-    scope: 'Roofing Works',
-  },
-  {
-    id: 4,
-    category: 'steel',
-    categoryLabel: 'Steel Fabrication',
-    image: steelImg,
-    title: 'Structural Steel Framework',
-    location: 'Coimbatore, Tamil Nadu',
-    area: '45,000 Sq.ft',
-    year: '2023',
-    scope: 'Fabrication & Erection',
-  },
-  {
-    id: 5,
-    category: 'warehouse',
-    categoryLabel: 'Warehouse',
-    image: serviceMaint,
-    title: 'Cold Storage Warehouse',
-    location: 'Tiruchirappalli, Tamil Nadu',
-    area: '75,000 Sq.ft',
-    year: '2023',
-    scope: 'Turnkey Project',
-  },
-  {
-    id: 6,
-    category: 'commercial',
-    categoryLabel: 'Commercial',
-    image: commercialImg,
-    title: 'Commercial Complex',
-    location: 'Cuddalore, Tamil Nadu',
-    area: '38,000 Sq.ft',
-    year: '2022',
-    scope: 'PEB + Finishing',
-  },
-  {
-    id: 7,
-    category: 'industrial',
-    categoryLabel: 'Industrial Roofing',
-    image: serviceSheets,
-    title: 'Textile Manufacturing Unit',
-    location: 'Erode, Tamil Nadu',
-    area: '55,000 Sq.ft',
-    year: '2022',
-    scope: 'Roofing Works',
-  },
-  {
-    id: 8,
-    category: 'steel',
-    categoryLabel: 'Steel Fabrication',
-    image: serviceFab,
-    title: 'Heavy Structure Fabrication',
-    location: 'Chennai, Tamil Nadu',
-    area: '70,000 Sq.ft',
-    year: '2022',
-    scope: 'Fabrication',
-  },
-  {
-    id: 9,
-    category: 'peb',
-    categoryLabel: 'PEB Building',
-    image: servicePeb,
-    title: 'Pharma Manufacturing Unit',
-    location: 'Ranipet, Tamil Nadu',
-    area: '50,000 Sq.ft',
-    year: '2021',
-    scope: 'PEB Structure',
-  },
+const methodology = [
+  { icon: FaClipboardCheck, title: 'Consultation', description: 'Confirm client requirements, assess the site, and review feasibility.' },
+  { icon: FaDraftingCompass, title: 'Design & Engineering', description: 'Develop the structural design, 3D model, and material specifications.' },
+  { icon: FaCogs, title: 'Fabrication', description: 'Fabricate steel components and check quality at each stage.' },
+  { icon: FaTruck, title: 'Logistics & Delivery', description: 'Plan safe transport and coordinate delivery to site.' },
+  { icon: FaTools, title: 'Installation', description: 'Erect and install the structure in line with site safety plans.' },
+  { icon: FaSearch, title: 'Testing & Quality Check', description: 'Check dimensions, inspect welds and materials, and verify compliance.' },
+  { icon: FaHandshake, title: 'Commissioning & Handover', description: 'Complete the final inspection, documentation, and project handover.' },
 ];
+
+const stageDuration = 1350;
+const connectorDuration = 650;
+const completedDuration = 1800;
+
+function ProjectMethodology() {
+  const flowRef = useRef(null);
+  const [playingStage, setPlayingStage] = useState(-1);
+  const [connecting, setConnecting] = useState(false);
+
+  useEffect(() => {
+    const region = flowRef.current;
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let timer;
+    let visible = false;
+
+    function playStage(index) {
+      setPlayingStage(index);
+      setConnecting(false);
+      timer = window.setTimeout(() => {
+        setConnecting(true);
+        const lastStage = index === methodology.length - 1;
+        timer = window.setTimeout(
+          () => playStage(lastStage ? 0 : index + 1),
+          lastStage ? completedDuration : connectorDuration,
+        );
+      }, stageDuration);
+    }
+
+    function synchronizePlayback() {
+      window.clearTimeout(timer);
+      if (visible && !motion.matches) {
+        playStage(0);
+      } else {
+        setPlayingStage(-1);
+        setConnecting(false);
+      }
+    }
+
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      synchronizePlayback();
+    }, { rootMargin: '0px 0px -15% 0px' });
+
+    observer.observe(region);
+    motion.addEventListener('change', synchronizePlayback);
+    return () => {
+      observer.disconnect();
+      motion.removeEventListener('change', synchronizePlayback);
+      window.clearTimeout(timer);
+    };
+  }, []);
+
+  return (
+    <section className="execution-section">
+      <div className="container">
+        <SectionTitle
+          subtitle="From Concept to Completion"
+          title="Project Execution Methodology"
+        />
+        <div
+          ref={flowRef}
+          className="execution-flow"
+          role="region"
+          aria-label="Project execution stages"
+          style={{ '--stage-time': `${stageDuration}ms`, '--connector-time': `${connectorDuration}ms` }}
+        >
+          <ol className="execution-steps">
+            {methodology.map(({ icon: Icon, title, description }, index) => {
+              const current = index === playingStage;
+              const completed = index < playingStage;
+              const status = current ? (connecting ? ' is-connecting' : ' is-working') : (completed ? ' is-complete' : '');
+              return (
+                <li className={`execution-step${status}`} key={title}>
+                  <div className="execution-stage" aria-hidden="true">
+                    <span className="execution-marker"><Icon /></span>
+                    <FaCheckCircle className="execution-complete" />
+                  </div>
+                  <h3>{title}</h3>
+                  <p>{description}</p>
+                </li>
+              );
+            })}
+          </ol>
+        </div>
+      </div>
+    </section>
+  );
+}
 
 const ProjectsPage = () => {
   const [activeFilter, setActiveFilter] = useState('all');
 
   const filtered = activeFilter === 'all'
-    ? projects
-    : projects.filter((p) => p.category === activeFilter);
+    ? profileProjects
+    : profileProjects.filter((p) => p.categories.includes(activeFilter));
 
   return (
     <>
@@ -151,7 +141,7 @@ const ProjectsPage = () => {
           <SectionTitle
             subtitle="Our Work"
             title="Completed Projects"
-            description="Explore our diverse portfolio of roofing and structural projects across Tamil Nadu."
+            description="Explore our roofing and steel construction projects."
           />
 
           {/* Filter Tabs */}
@@ -201,10 +191,10 @@ const ProjectsPage = () => {
                       </div>
                     </div>
                     <div className="meta-chip">
-                      <FaCalendarAlt className="meta-icon" />
+                      <FaCheckCircle className="meta-icon" />
                       <div>
-                        <span className="meta-label">Year</span>
-                        <span className="meta-value">{project.year}</span>
+                        <span className="meta-label">Highlight</span>
+                        <span className="meta-value">{project.highlight}</span>
                       </div>
                     </div>
                     <div className="meta-chip">
@@ -221,6 +211,7 @@ const ProjectsPage = () => {
           </div>
         </div>
       </section>
+      <ProjectMethodology />
     </>
   );
 };

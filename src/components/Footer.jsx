@@ -29,10 +29,11 @@ const Footer = () => {
 
   const services = [
     { path: '/services', label: 'Industrial Roofing' },
-    { path: '/services', label: 'PEB Structures' },
+    { path: '/services', label: 'Pre-Engineered Buildings (PEB)' },
     { path: '/services', label: 'Steel Fabrication' },
     { path: '/services', label: 'Roofing Sheets' },
-    { path: '/services', label: 'Maintenance & Repairs' },
+    { path: '/services', label: 'Maintenance & Renovation' },
+    { path: '/services', label: 'Turnkey Project Execution' },
   ];
 
   return (
@@ -44,12 +45,12 @@ const Footer = () => {
               {/* Brand Column */}
               <div className="col-lg-4 col-md-6">
                 <div className="footer-brand">
-                  <div className="brand-logo-footer">ECR</div>
-                  <h4>ECR Roofing Solutions</h4>
+                  <img className="brand-logo-footer" src="/profile/ecr-logo.png" alt="" />
+                  <h4>Ever Cool Roofing</h4>
                   <p className="tagline">Complete Structural Roofing Solutions</p>
                 </div>
                 <p className="footer-about-text">
-                  Industrial Roofing | PEB Structures | Steel Fabrication | Roofing Installation | Maintenance Services
+                  Industrial Roofing | Pre-Engineered Buildings (PEB) | Steel Fabrication | Roofing Installation | Maintenance Services
                 </p>
               </div>
 
@@ -95,7 +96,7 @@ const Footer = () => {
                   </div>
                   <div className="footer-contact-text">
                     <a href="tel:+918680802244">+91 86808 02244</a><br />
-                    <a href="tel:+919489228526">+91 94892 28526</a>
+                    <a href="tel:+919489228521">+91 94892 28521</a>
                   </div>
                 </div>
                 <div className="footer-contact-item">
@@ -117,7 +118,7 @@ const Footer = () => {
             <div className="row align-items-center">
               <div className="col-md-6">
                 <p className="footer-bottom-text">
-                  © {new Date().getFullYear()} ECR Roofing Solutions. All Rights Reserved.
+                  © {new Date().getFullYear()} Ever Cool Roofing. All Rights Reserved.
                 </p>
               </div>
               <div className="col-md-6 text-md-end">
