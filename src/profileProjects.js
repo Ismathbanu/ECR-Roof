@@ -1,7 +1,7 @@
 export const profileProjects = [
   {
     id: 1,
-    categories: ['industrial', 'peb', 'steel'],
+    category: 'manufacturing',
     categoryLabel: 'Manufacturing',
     image: '/profile/manufacturing-project.jpg',
     title: 'Manufacturing Facility',
@@ -12,7 +12,7 @@ export const profileProjects = [
   },
   {
     id: 2,
-    categories: ['peb', 'warehouse'],
+    category: 'warehousing',
     categoryLabel: 'Warehousing',
     image: '/profile/warehouse-project.jpg',
     title: 'Warehouse & Distribution Centre',
@@ -23,7 +23,7 @@ export const profileProjects = [
   },
   {
     id: 4,
-    categories: ['sports', 'steel'],
+    category: 'sports',
     categoryLabel: 'Sports & Recreation',
     image: '/profile/sports-project.jpg',
     title: 'Sports & Recreation Complex',

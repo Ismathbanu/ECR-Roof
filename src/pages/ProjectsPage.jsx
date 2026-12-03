@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import {
   FaRulerCombined, FaCheckCircle, FaWrench,
-  FaTh, FaIndustry, FaBuilding, FaWarehouse, FaCogs,
-  FaMapMarkerAlt, FaShoppingBag, FaClipboardCheck, FaDraftingCompass,
+  FaTh, FaIndustry, FaWarehouse, FaCogs,
+  FaMapMarkerAlt, FaFutbol, FaClipboardCheck, FaDraftingCompass,
   FaTruck, FaTools, FaSearch, FaHandshake
 } from 'react-icons/fa';
 import HeroBanner from '../components/HeroBanner';
@@ -13,11 +13,9 @@ import './ProjectsPage.css';
 
 const categories = [
   { id: 'all', label: 'All Projects', icon: <FaTh /> },
-  { id: 'industrial', label: 'Industrial Roofing', icon: <FaIndustry /> },
-  { id: 'peb', label: 'PEB Buildings', icon: <FaBuilding /> },
-  { id: 'warehouse', label: 'Warehouse', icon: <FaWarehouse /> },
-  { id: 'sports', label: 'Sports & Recreation', icon: <FaShoppingBag /> },
-  { id: 'steel', label: 'Steel Fabrication', icon: <FaCogs /> },
+  { id: 'manufacturing', label: 'Manufacturing', icon: <FaIndustry /> },
+  { id: 'warehousing', label: 'Warehousing', icon: <FaWarehouse /> },
+  { id: 'sports', label: 'Sports & Recreation', icon: <FaFutbol /> },
 ];
 
 const methodology = [
@@ -124,7 +122,7 @@ const ProjectsPage = () => {
 
   const filtered = activeFilter === 'all'
     ? profileProjects
-    : profileProjects.filter((p) => p.categories.includes(activeFilter));
+    : profileProjects.filter((p) => p.category === activeFilter);
 
   return (
     <>
